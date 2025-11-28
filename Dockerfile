@@ -21,6 +21,7 @@ RUN apt-get update && apt-get install -y \
     libzip-dev \
     unzip \
     procps \
+    gdb \
     && rm -rf /var/lib/apt/lists/*
 
 # Install PHP extensions

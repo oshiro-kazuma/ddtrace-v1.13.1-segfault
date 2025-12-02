@@ -38,7 +38,9 @@ function testExceptionInParallel(int $numThreads): void
                 }
             }
             return "done-$id";
-        }, ['id' => $i]);
+        }, [
+            ['id' => $i]
+        ]);
     }
 
     foreach ($futures as $future) {
@@ -65,7 +67,9 @@ function testResourceHandling(int $numThreads): void
                 // Closed resources are processed by ddtrace
             }
             return "done-$id";
-        }, ['id' => $i]);
+        }, [
+            ['id' => $i]
+        ]);
     }
 
     foreach ($futures as $future) {
@@ -84,7 +88,9 @@ function testRapidThreadCreation(int $iterations): void
         $future = $runtime->run(function($data) {
             // Minimal processing
             return $data['id'] * 2;
-        }, ['id' => $i]);
+        }, [
+            ['id' => $i]
+        ]);
         $result = $future->value();
         // Runtime is destroyed when out of scope
         // This is when ddtrace's interrupt count reset occurs
@@ -109,7 +115,9 @@ function testParallelExec(int $numThreads): void
                 exec("echo test-$id-$j", $output, $result);
             }
             return count($output);
-        }, ['id' => $i]);
+        }, [
+            ['id' => $i]
+        ]);
     }
 
     foreach ($futures as $future) {
@@ -149,7 +157,9 @@ function testMixedPattern(int $iterations, int $threads): void
                 exec("echo task-" . $taskData['id'], $output, $result);
 
                 return ['id' => $taskData['id'], 'result' => $result];
-            }, ['id' => $iter * 100 + $i]);
+            }, [
+                ['id' => $iter * 100 + $i]
+            ]);
         }
 
         // Collect results
